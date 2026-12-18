@@ -39,6 +39,7 @@ jobs:
         run: |
           pip install "apache-airflow==2.9.3" \
             --constraint https://raw.githubusercontent.com/apache/airflow/constraints-2.9.3/constraints-3.10.txt
+          pip install pytest
       - name: Parse the DAG
         run: pytest -q tests/test_dag.py
         env:
