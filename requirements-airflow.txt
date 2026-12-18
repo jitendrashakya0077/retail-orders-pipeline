@@ -1,0 +1,6 @@
+# Airflow is optional at runtime: the pipeline runs and tests without it, and
+# only the DAG needs it. Install with the official constraints file so the
+# dependency resolver does not drift, e.g.
+#   pip install "apache-airflow==2.9.3" \
+#     --constraint https://raw.githubusercontent.com/apache/airflow/constraints-2.9.3/constraints-3.10.txt
+apache-airflow==2.9.3

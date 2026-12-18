@@ -1,0 +1,15 @@
+# pipeline output - never commit data
+data/
+*.parquet
+spark-warehouse/
+metastore_db/
+derby.log
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.egg-info/
+build/
+dist/

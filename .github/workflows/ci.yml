@@ -1,0 +1,46 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+          cache: pip
+      # PySpark needs a JVM. The runner ships with one, but pinning the version
+      # means the build does not quietly change when the image does.
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "11"
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+      - name: Run tests
+        run: pytest -q
+        env:
+          PYTHONPATH: src
+
+  dag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+          cache: pip
+      - name: Install Airflow with its constraints
+        run: |
+          pip install "apache-airflow==2.9.3" \
+            --constraint https://raw.githubusercontent.com/apache/airflow/constraints-2.9.3/constraints-3.10.txt
+      - name: Parse the DAG
+        run: pytest -q tests/test_dag.py
+        env:
+          PYTHONPATH: src
+          AIRFLOW_HOME: ${{ github.workspace }}/.airflow
